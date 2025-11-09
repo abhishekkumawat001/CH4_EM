@@ -195,22 +195,6 @@ Average Concentration: 1,892 ppb
 Baseline: 1,850 ppb
 ```
 
-## 🎓 For Your CV/Resume
-
-```
-End-to-End Emissions Monitoring & Reporting System
-(Python, Streamlit, GMM, ERA5, TROPOMI)
-
-Developed a methane emissions monitoring system combining satellite 
-CH₄ concentration data (TROPOMI) with ERA5 meteorological reanalysis. 
-Implemented a preprocessing and data alignment workflow, applied 
-Gaussian Mixture Models to classify emission intensity states, and 
-built an interactive Streamlit dashboard for visual risk assessment. 
-Demonstrated concepts in inverse modeling, clustering-based anomaly 
-detection, and environmental monitoring relevant to industrial 
-safety compliance.
-```
-
 ## 🐛 Troubleshooting
 
 ### Issue: "sentinelsat authentication failed"
@@ -244,3 +228,5 @@ Feel free to submit issues or pull requests to improve this pipeline!
 ## 📧 Support
 
 For questions about the pipeline, check the documentation or raise an issue on GitHub.
+
+--credit to ERA5, S5P , claude , geminie 
