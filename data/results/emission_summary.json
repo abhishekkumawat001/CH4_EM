@@ -1,0 +1,19 @@
+{
+  "total_observations": 61,
+  "normal_count": 13,
+  "moderate_count": 28,
+  "high_count": 20,
+  "mean_concentration": 1859.5954148623653,
+  "std_concentration": 6.5740918831292205,
+  "baseline": 1850.881107495747,
+  "peak_concentration": 1873.8099849292544,
+  "peak_date": "2024-08-08 00:00:00",
+  "normal_pct": 21.311475409836063,
+  "moderate_pct": 45.90163934426229,
+  "high_pct": 32.78688524590164,
+  "cluster_mapping": {
+    "0": "Normal",
+    "2": "Moderate",
+    "1": "High"
+  }
+}

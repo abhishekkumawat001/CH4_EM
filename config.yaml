@@ -1,0 +1,197 @@
+# Methane Monitoring Pipeline Configuration
+
+# =============================================================================
+# REGION CONFIGURATION
+# =============================================================================
+# Choose your region of interest by uncommenting one of the options below
+
+region:
+
+  name: "Permian Basin"
+  bbox: [-105.30, 29.40, -99.80, 34.20]
+  # Option A: Permian Basin (USA) - Major oil and gas producing region| Value       | Meaning                                   |
+ 
+  # | **-105.30** | Western limit (New Mexico border)         |
+  # | **29.40**   | Southern limit (near Pecos River)         |
+  # | **-99.80**  | Eastern limit (toward Texas Hill Country) |
+  # | **34.20**   | Northern limit (toward Lubbock region)    |
+
+  # Richmond Refinery (Richmond, CA)
+  name: "Richmond Refinery"
+  bbox: [-122.40880, 37.93978, -122.38880, 37.95978]
+
+  # El Segundo Refinery (El Segundo, CA)
+  name: "El Segundo Refinery"
+  bbox: [-118.428969, 33.903848, -118.408969, 33.923848]
+    
+    # Pascagoula Refinery (Pascagoula, MS)
+  name: "Pascagoula Refinery"
+  bbox: [-88.513, 30.323, -88.483, 30.353] 
+
+  # Pasadena Refinery (Pasadena, TX)
+  name: "Pasadena Refinery"
+  bbox: [-95.218888, 29.713889, -95.198888, 29.733889]
+ 
+  # Option B: Jamnagar Refinery (India) - World's largest refinery
+  name: "Jamnagar Refinery"
+  bbox: [69.5, 22.2, 70.5, 22.8]
+  
+  # Option C: KG Basin (India) - Offshore gas fields
+  name: "KG Basin"
+  bbox: [81.5, 16.0, 82.5, 17.0]
+  
+  # Option D: Mumbai Offshore (India)
+  # name: "Mumbai Offshore"
+  # bbox: [71.5, 18.5, 73.0, 20.0]
+  
+  # Option E: Custom - Define your own region
+  # name: "Custom Region"
+  # bbox: [lon_min, lat_min, lon_max, lat_max]
+
+# =============================================================================
+# TIME PERIOD
+# =============================================================================
+timeframe:
+  start_date: "2024-06-01"  # Format: YYYY-MM-DD
+  end_date: "2024-09-30"     # Format: YYYY-MM-DD
+
+# =============================================================================
+# DATA SOURCES
+# =============================================================================
+data_sources:
+  # Sentinel-5P TROPOMI Methane Data
+  methane:
+    product_type: "L2__CH4___"
+    platform: "Sentinel-5P"
+    processing_level: "L2"
+    
+  # ERA5 Reanalysis Weather Data
+  weather:
+    variables:
+      - "10m_u_component_of_wind"  # Wind U component
+      - "10m_v_component_of_wind"  # Wind V component
+      - "2m_temperature"            # Surface temperature
+      - "surface_pressure"          # Surface pressure
+    temporal_resolution: "hourly"  # hourly or daily
+    
+# =============================================================================
+# CREDENTIALS (Do not commit real credentials!)
+# =============================================================================
+credentials:
+  copernicus:
+    username: "abhikumawat001@gmail.com"  # Replace with your Copernicus username
+    password: "Kumawat@12345"  # Replace with your Copernicus password
+    # Register at: https://dataspace.copernicus.eu/
+    
+  cds:
+    # CDS API credentials should be in ~/.cdsapirc file
+    # Format:
+    # url: https://cds.climate.copernicus.eu/api/v2
+    # key: YOUR_UID:YOUR_API_KEY
+    # Get key from: https://cds.climate.copernicus.eu/api-how-to
+    use_config_file: true
+
+# =============================================================================
+# DATA PROCESSING
+# =============================================================================
+processing:
+  # Spatial resolution for gridding (degrees)
+  spatial_resolution: 0.1
+  
+  # Temporal aggregation
+  temporal_aggregation: "daily"  # daily, weekly, or monthly
+  
+  # Quality filtering
+  quality_threshold: 0.5  # Keep only data with QA > 0.5
+  
+  # Cloud filtering
+  cloud_fraction_max: 0.3  # Maximum cloud fraction allowed
+  
+  # Fill missing data
+  interpolation_method: "linear"  # linear, nearest, or cubic
+
+# =============================================================================
+# ANOMALY DETECTION
+# =============================================================================
+anomaly_detection:
+  method: "gmm"  # Gaussian Mixture Model
+  
+  gmm:
+    n_components: 3  # Normal, Moderate, High
+    covariance_type: "full"  # full, tied, diag, or spherical
+    random_state: 42
+    
+  # Classification thresholds (will be auto-determined from GMM)
+  # But you can override if needed:
+  manual_thresholds:
+    enabled: false
+    normal_max: 1900  # ppb
+    moderate_max: 2100  # ppb
+    # Above moderate_max = High anomaly
+
+# =============================================================================
+# VISUALIZATION
+# =============================================================================
+visualization:
+  # Dashboard settings
+  dashboard:
+    title: "Methane Emissions Monitoring Dashboard"
+    theme: "light"  # light or dark
+    
+  # Plot settings
+  plots:
+    color_scheme: "RdYlGn_r"  # Matplotlib colormap
+    figure_size: [12, 6]
+    dpi: 300
+    
+  # Map settings
+  maps:
+    basemap: "OpenStreetMap"  # OpenStreetMap, CartoDB, Satellite
+    marker_size: 5
+    opacity: 0.7
+
+# =============================================================================
+# OUTPUT PATHS
+# =============================================================================
+paths:
+  data_dir: "data"
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  results: "data/results"
+  plots: "data/results/plots"
+  logs: "logs"
+
+# =============================================================================
+# LOGGING
+# =============================================================================
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  save_to_file: true
+  log_file: "logs/pipeline.log"
+
+# =============================================================================
+# PERFORMANCE
+# =============================================================================
+performance:
+  # Number of parallel workers for downloads
+  n_workers: 4
+  
+  # Chunk size for processing large datasets
+  chunk_size: 1000
+  
+  # Memory limit for processing (GB)
+  memory_limit: 8
+
+# =============================================================================
+# OPTIONAL: FACILITY LOCATIONS
+# =============================================================================
+# Add known emission sources for better context
+facilities:
+  enabled: false
+  locations:
+    # Example format:
+    # - name: "Facility A"
+    #   lat: 31.5
+    #   lon: -103.0
+    #   type: "oil_well"

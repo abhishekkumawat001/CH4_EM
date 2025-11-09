@@ -1,0 +1,17 @@
+{
+  "total_observations": 61,
+  "date_range": {
+    "start": "2024-08-01 00:00:00",
+    "end": "2024-09-30 00:00:00"
+  },
+  "ch4_statistics": {
+    "mean": 1859.5954148623653,
+    "std": 6.57409188312927,
+    "min": 1845.5329735482164,
+    "max": 1873.8099849292546
+  },
+  "weather_statistics": {
+    "mean_wind_speed": 3.5984137058258057,
+    "mean_temperature": 27.411006927490234
+  }
+}

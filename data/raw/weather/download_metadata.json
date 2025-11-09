@@ -1,0 +1,25 @@
+{
+  "region": {
+    "name": "Permian Basin",
+    "bbox": [
+      -104.5,
+      31.0,
+      -102.5,
+      32.5
+    ]
+  },
+  "timeframe": {
+    "start_date": "2024-08-01",
+    "end_date": "2024-09-30"
+  },
+  "variables": [
+    "10m_u_component_of_wind",
+    "10m_v_component_of_wind",
+    "2m_temperature",
+    "surface_pressure"
+  ],
+  "downloaded_files": [
+    "data\\raw\\weather\\era5_weather_Permian_Basin.nc"
+  ],
+  "download_timestamp": "2025-11-08T23:59:22.287327"
+}
